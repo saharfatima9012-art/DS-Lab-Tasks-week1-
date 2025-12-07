@@ -1,0 +1,19 @@
+#include <iostream> // include input-output library
+using namespace std; 
+
+int main() {
+    int x = 42;       // create an integer variable x with value 42
+    int* p = &x;      // p is a pointer storing the address of x
+    int** q = &p;     // q is a pointer-to-pointer, storing the address of p
+
+    // Print values step by step
+    cout << "x: " << x << "\n";        // prints 42
+    cout << "*p: " << *p << "\n";      // *p = value at address of x -> 42
+    cout << "**q: " << **q << "\n";    // **q = value at address of p -> 42
+
+    // Change x's value via q
+    **q = 100;
+
+    cout << "After **q=100, x: " << x << "\n"; // prints 100
+    return 0;
+}
